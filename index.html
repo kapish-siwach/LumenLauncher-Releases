@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Launcher: download for Android</title>
+<meta name="description" content="A fast, clean and customizable Android home screen. Download the latest APK.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ff;--card:#fff;--ink:#171b3a;--mute:#565c80;--sun:#ffc93c;--blue:#3d4fd8;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#11142b;--card:#1b1f40;--ink:#eef0ff;--mute:#a9aed0;--blue:#97a3ff}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:400 17px/1.6 Outfit,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1040px;margin:auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px}
+nav b{font-size:1.3rem}
+a{color:var(--blue)}
+nav a{margin-left:18px;text-decoration:none}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding-top:30px;padding-bottom:70px}
+h1{font-size:clamp(2.5rem,7vw,4.5rem);line-height:1.02;letter-spacing:-.03em}
+h2{font-size:2rem;line-height:1.2;margin-bottom:20px}
+h3{font-size:1.15rem}
+.lead{font-size:1.2rem;color:var(--mute);margin:20px 0 28px;max-width:30em}
+.btn{font:600 1.1rem Outfit,system-ui,sans-serif;background:var(--sun);color:#171b3a;border:0;border-radius:40px;padding:16px 32px;cursor:pointer}
+.btn:disabled{opacity:.6}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#info{font-size:.95rem;color:var(--mute);margin-top:12px}
+.phone{width:260px;height:520px;margin:auto;border:9px solid #171b3a;border-radius:42px;background:linear-gradient(165deg,#3d4fd8,#8a6fe0 55%,#ffc93c);color:#fff;padding:24px 18px;display:flex;flex-direction:column;box-shadow:0 30px 60px #171b3a40}
+.clock{width:140px;height:140px;margin:0 auto;border-radius:50%;background:conic-gradient(var(--sun) var(--p,40%),#ffffff40 0);display:grid;place-items:center}
+.clock span{width:122px;height:122px;border-radius:50%;background:#3d4fd8;display:grid;place-items:center;font-size:2rem;font-weight:300}
+#screen{margin-top:auto}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid i{aspect-ratio:1;border-radius:14px;background:#ffffffd9}
+.list{font-size:1.35rem;font-weight:300;line-height:1.7}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bento i{height:70px;border-radius:18px;background:#ffffff55}
+.bento i:first-child{grid-column:span 2}
+.chips{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.chips button{font:inherit;font-size:.95rem;padding:6px 16px;border-radius:20px;border:1px solid var(--blue);background:none;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+section{padding-top:50px;padding-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border-radius:22px;padding:22px}
+.card p{color:var(--mute)}
+ol{padding-left:22px}
+li{margin-bottom:10px}
+details{background:var(--card);border-radius:16px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:600;cursor:pointer}
+details>*+*{margin-top:12px}
+.note{border-left:5px solid var(--sun);background:var(--card);padding:16px 20px;border-radius:8px;margin:18px 0}
+footer{text-align:center;padding:50px 20px;color:var(--mute)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}nav a:not(:last-child){display:none}}
+.phone{position:relative;overflow:hidden;height:540px;background:linear-gradient(165deg,var(--a,#3d4fd8),var(--b,#8a6fe0) 55%,var(--c,#ffc93c));transition:transform .2s}
+.phone button,.phone input{font:inherit;color:#fff;background:none;border:0;cursor:pointer}
+#clock{height:170px;flex:none;display:grid;place-items:center}
+#clock svg{width:170px;height:170px}
+#clock circle{fill:none;stroke-width:9;stroke-linecap:round;transition:stroke-dasharray .6s}
+#clock text{fill:#fff;text-anchor:middle}
+.digi{font-size:4.2rem;font-weight:600;line-height:1;text-align:center}
+.digi small{display:block;font-size:1rem;font-weight:300;margin-top:8px}
+.grid b{display:grid;place-items:center;aspect-ratio:1;border-radius:14px;background:#ffffffe6;font-size:1.3rem;transition:transform .15s}
+.grid b:hover{transform:scale(1.15)}
+.bento b{height:64px;border-radius:18px;background:#ffffff40;display:grid;place-items:center}
+.bento b:first-child{grid-column:span 2}
+.wheel{height:170px;overflow-y:auto;scroll-snap-type:y mandatory;text-align:center;scrollbar-width:none;padding:60px 0}
+.wheel div{scroll-snap-align:center;height:50px;font-size:1.5rem;opacity:.4;transition:.2s}
+.wheel div.on{opacity:1;transform:scale(1.35)}
+.phone #swipe{margin-top:14px}
+#screen{min-height:190px;display:flex;flex-direction:column;justify-content:flex-end}
+#drawer{position:absolute;inset:0;padding:22px 18px;background:#171b3af5;transform:translateY(101%);transition:transform .35s;display:flex;flex-direction:column;gap:16px}
+#drawer.open{transform:none}
+.phone #q{background:#ffffff26;border-radius:20px;padding:8px 14px;cursor:text}
+#close{margin-top:auto}
+.chips{flex-wrap:wrap;margin-top:12px}
+.chips .sw{width:30px;height:30px;padding:0;background:var(--c);border:3px solid var(--card)}
+.chips .sw[aria-pressed=true]{background:var(--c);outline:2px solid var(--ink)}
+.card{transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 30px #3d4fd82e}
+.card i{font-style:normal;font-size:2rem}
+.btn{transition:transform .15s}.btn:hover{transform:scale(1.05)}
+body{background-image:radial-gradient(60% 500px at 85% 0,#8a6fe040,transparent),radial-gradient(50% 400px at 0 10%,#ffc93c33,transparent);background-repeat:no-repeat}
+#install li{cursor:pointer}
+#install li.done{opacity:.5;text-decoration:line-through}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav class="wrap"><b>☀ Lumen</b><div><a href="#features">Features</a><a href="#install">Install</a><a href="#protect">Play Protect help</a></div></nav>
+
+<header class="wrap hero">
+ <div>
+  <h1>A home screen that feels like yours</h1>
+  <p class="lead">Lumen Launcher is a fast, clean Android launcher with 7 layouts, 12+ clocks, app lock and in-app updates.</p>
+  <button class="btn dl">Download APK</button>
+  <p id="info" aria-live="polite">Checking the latest version…</p>
+ </div>
+ <div>
+  <div class="phone">
+   <button id="clock" aria-label="Change clock style"></button>
+   <div id="screen"></div>
+   <button id="swipe">︿ All apps</button>
+   <div id="drawer" inert><input id="q" placeholder="Search apps" aria-label="Search apps"><div class="grid" id="all"></div><button id="close">﹀ Close</button></div>
+  </div>
+  <div class="chips" role="group" aria-label="Clock style"><button data-c="ring" aria-pressed="true">Ring clock</button><button data-c="digital" aria-pressed="false">Digital clock</button></div>
+  <div class="chips" role="group" aria-label="Home layout"><button data-v="stock" aria-pressed="true">Stock</button><button data-v="minimal" aria-pressed="false">Minimal</button><button data-v="bento" aria-pressed="false">Bento</button><button data-v="wheel" aria-pressed="false">Wheel</button></div>
+  <div class="chips" role="group" aria-label="Theme colour"><button class="sw" style="--c:#3d4fd8" data-t="#3d4fd8,#8a6fe0,#ffc93c" aria-label="Indigo" aria-pressed="true"></button><button class="sw" style="--c:#0f8a7e" data-t="#0b5f73,#0f8a7e,#a8e063" aria-label="Teal" aria-pressed="false"></button><button class="sw" style="--c:#d6457a" data-t="#6d2e8c,#d6457a,#ffb36b" aria-label="Rose" aria-pressed="false"></button><button class="sw" style="--c:#2b2f42" data-t="#14172b,#2b2f42,#5c6488" aria-label="Graphite" aria-pressed="false"></button></div>
+ </div>
+</header>
+
+<section class="wrap" id="features">
+ <h2>What you can do</h2>
+ <div class="cards">
+  <div class="card"><i aria-hidden="true">🏠</i><h3>7 home layouts</h3><p>Stock, Minimal, Groups, All Apps on Home, Bento, Wheel, or build your own.</p></div>
+  <div class="card"><i aria-hidden="true">🗂️</i><h3>Flexible app drawer</h3><p>Grid, A–Z, paged, text, category, large tiles or recent first, with ranked search and web fallback.</p></div>
+  <div class="card"><i aria-hidden="true">🔄</i><h3>Updates inside the app</h3><p>Lumen checks for new releases, shows the notes and installs them with a progress bar.</p></div>
+  <div class="card"><i aria-hidden="true">⏰</i><h3>12+ clock faces</h3><p>Ring, Analog, Words, Retro Digital and more, with your own sizes and colours.</p></div>
+  <div class="card"><i aria-hidden="true">🎨</i><h3>Themes, fonts and icons</h3><p>Material You, presets, dark and light modes, your own .ttf/.otf fonts and ADW/Nova icon packs.</p></div>
+  <div class="card"><i aria-hidden="true">🔒</i><h3>Hide and lock</h3><p>Lock apps with fingerprint, face or PIN, keep hidden apps in a vault and protect settings.</p></div>
+  <div class="card"><i aria-hidden="true">⚡</i><h3>Gestures</h3><p>Set actions for swipe up, swipe down and double tap.</p></div>
+  <div class="card"><i aria-hidden="true">🧩</i><h3>Widgets and recents</h3><p>Resizable Android widgets and a smooth built-in recent apps screen.</p></div>
+ </div>
+</section>
+
+<section class="wrap" id="install">
+ <h2>Download and install</h2>
+ <p>Tap a step to tick it off as you go.</p>
+ <ol>
+  <li>On your Android phone, tap <b>Download APK</b>. If the browser warns about the file type, choose <b>Download anyway</b>.</li>
+  <li>Open the file from the download notification, or from <b>Files → Downloads</b>.</li>
+  <li>If asked, tap <b>Settings</b> and turn on <b>Allow from this source</b> for your browser, then go back.</li>
+  <li>Tap <b>Install</b>, then <b>Open</b>.</li>
+  <li>Press the Home button, choose <b>Lumen Launcher</b> and tap <b>Always</b>.</li>
+ </ol>
+ <p><button class="btn dl">Download APK</button></p>
+</section>
+
+<section class="wrap" id="protect">
+ <h2>Play Protect blocked the installation?</h2>
+ <p>Play Protect can warn about apps installed from outside the Play Store. First try <b>More details → Install anyway</b> on the warning. If that option is missing, pause scanning:</p>
+ <ol style="margin-top:16px">
+  <li>Open the <b>Play Store</b> and tap your profile picture.</li>
+  <li>Tap <b>Play Protect</b>, then the <b>⚙ gear</b> at the top right.</li>
+  <li>Turn off <b>Scan apps with Play Protect</b> (choose <b>Pause</b> if your phone offers it) and confirm.</li>
+  <li>Install Lumen.</li>
+  <li><b>Go back and turn Play Protect on again.</b></li>
+ </ol>
+ <div class="note">Only pause protection for a file you downloaded from this page. Never do it because a caller or a stranger's message asks you to.</div>
+ <details><summary>A permission shows “Restricted setting”</summary><p>Go to <b>Settings → Apps → Lumen Launcher</b>, tap <b>⋮</b> and choose <b>Allow restricted settings</b>. Then grant the permission again.</p></details>
+ <details><summary>“App not installed”</summary><p>Check that you have free storage and that the download finished. If an older build is installed, uninstall it and try again (this clears its settings).</p></details>
+ <details><summary>The installer still blocks it</summary><p>Some phones and regions apply stricter rules that can't be bypassed from these settings. Please contact the developer.</p></details>
+</section>
+
+<footer>Lumen Launcher, made by Kapish Siwach</footer>
+
+<script>
+const API='https://api.github.com/repos/kapish-siwach/LumenLauncher-Releases/releases/latest';
+const info=document.getElementById('info');
+const load=()=>fetch(API,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(r=>{
+  const a=r.assets.find(x=>x.name.toLowerCase().endsWith('.apk'));
+  if(!a)throw 0;
+  info.textContent=`Latest version ${r.tag_name}, ${(a.size/1048576).toFixed(1)} MB`;
+  return a.browser_download_url;
+});
+load().catch(()=>info.textContent='Version details are unavailable. Tap Download to retry.');
+document.querySelectorAll('.dl').forEach(b=>b.onclick=async()=>{
+  b.disabled=true;
+  try{location.href=await load()}
+  catch{info.textContent='Download failed. Check your connection and try again in a few minutes.';info.scrollIntoView({block:'center'})}
+  b.disabled=false;
+});
+const $=q=>document.querySelector(q),$$=q=>document.querySelectorAll(q);
+const apps=[['📞','Phone'],['💬','Messages'],['📷','Camera'],['🗺️','Maps'],['🎵','Music'],['🖼️','Photos'],['📅','Calendar'],['⚙️','Settings'],['✉️','Mail'],['🌐','Browser'],['📝','Notes'],['🎮','Games']];
+const icons=l=>l.map(a=>`<b title="${a[1]}">${a[0]}</b>`).join('');
+const views={
+  stock:`<div class="grid">${icons(apps.slice(0,8))}</div>`,
+  minimal:`<div class="list">${apps.slice(0,5).map(a=>a[1]).join('<br>')}</div>`,
+  bento:`<div class="bento"><b>Good day ☀</b>${apps.slice(0,4).map(a=>`<b>${a[0]} ${a[1]}</b>`).join('')}</div>`,
+  wheel:`<div class="wheel">${apps.map(a=>`<div>${a[1]}</div>`).join('')}</div>`
+};
+let face='ring';
+const press=(all,one)=>all.forEach(x=>x.setAttribute('aria-pressed',x===one));
+function show(v){
+  $('#screen').innerHTML=views[v];
+  const w=$('.wheel');
+  if(w){const f=()=>{const i=Math.round(w.scrollTop/50);[...w.children].forEach((c,n)=>c.classList.toggle('on',n===i))};w.onscroll=f;f()}
+}
+const arc=(r,p,c)=>`<circle cx="85" cy="85" r="${r}" stroke="#ffffff33"/><circle cx="85" cy="85" r="${r}" stroke="${c}" pathLength="100" stroke-dasharray="${Math.max(p,.1)} 100" transform="rotate(-90 85 85)"/>`;
+function tick(){
+  const d=new Date(),h=d.getHours(),m=d.getMinutes(),t=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+  $('#clock').innerHTML=face==='ring'
+   ?`<svg viewBox="0 0 170 170">${arc(78,(h%12+m/60)/.12,'#ffc93c')}${arc(63,m/.6,'#fff')}<text x="85" y="90" font-size="30">${t}</text><text x="85" y="110" font-size="11">hour · minute</text></svg>`
+   :`<div class="digi">${t}<small>${d.toLocaleDateString('en',{weekday:'long',day:'numeric',month:'short'})}</small></div>`;
+}
+function setFace(f){face=f;press($$('[data-c]'),$(`[data-c=${f}]`));tick()}
+$$('[data-c]').forEach(b=>b.onclick=()=>setFace(b.dataset.c));
+$('#clock').onclick=()=>setFace(face==='ring'?'digital':'ring');
+$$('[data-v]').forEach(b=>b.onclick=()=>{press($$('[data-v]'),b);show(b.dataset.v)});
+const phone=$('.phone');
+$$('[data-t]').forEach(b=>b.onclick=()=>{press($$('[data-t]'),b);b.dataset.t.split(',').forEach((c,i)=>phone.style.setProperty('--'+'abc'[i],c))});
+const drawer=$('#drawer'),list=q=>$('#all').innerHTML=icons(apps.filter(a=>a[1].toLowerCase().includes(q.toLowerCase())));
+const open=o=>{drawer.classList.toggle('open',o);drawer.inert=!o};
+list('');$('#q').oninput=e=>list(e.target.value);
+$('#swipe').onclick=()=>open(true);$('#close').onclick=()=>open(false);
+let y=0;phone.onpointerdown=e=>y=e.clientY;
+phone.onpointerup=e=>{if(e.target.closest('.wheel'))return;if(y-e.clientY>60)open(true);if(e.clientY-y>60)open(false)};
+phone.style.touchAction='pan-x';
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+  phone.onpointermove=e=>{const r=phone.getBoundingClientRect();phone.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*10}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*6}deg)`};
+  phone.onpointerleave=()=>phone.style.transform='';
+}
+$$('#install li').forEach(l=>l.onclick=()=>l.classList.toggle('done'));
+show('stock');tick();setInterval(tick,5000);
+</script>
+</body>
+</html>
